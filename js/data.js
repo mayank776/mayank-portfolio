@@ -15,6 +15,24 @@ window.SITE = {
 
   projects: [
     {
+      name: "DevLabs",
+      year: "2026",
+      status: "Live",
+      blurb:
+        "A small software studio in Haldwani that builds websites, online stores and booking systems for local businesses. Sites go live in 2–4 weeks, are run from a phone, have no monthly fees, and load fast even on slow mobile internet.",
+      tags: ["Astro", "TypeScript", "Performance", "Accessibility"],
+      links: [{ label: "Live", href: "https://devlabs-studio.vercel.app" }],
+    },
+    {
+      name: "Maa Varahi Darshan",
+      year: "2026",
+      status: "Live",
+      blurb:
+        "A website for a taxi and pilgrimage travel company in Kathgodam, Uttarakhand. Visitors browse 36 destinations, from Kumaon temples to the Char Dham Yatra, view the cars and reviews, and get a fare on WhatsApp in a few taps. Hindi and English throughout.",
+      tags: ["Astro", "TypeScript", "WhatsApp booking", "SEO"],
+      links: [{ label: "Live", href: "https://maa-varahi-darshan.vercel.app" }],
+    },
+    {
       name: "Shubh Patrika",
       year: "2026",
       status: "Live",
