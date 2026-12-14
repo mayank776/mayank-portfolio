@@ -32,6 +32,17 @@
   opacity: 0.7;
 }
 .role { left: var(--gutter); }
+.social {
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + clamp(1.15rem, 0.85rem + 1.1vw, 1.7rem) + 12px + 12px * 1.2 + 10px);
+  display: flex;
+  gap: 14px;
+  font: 500 12px/1.2 var(--mono);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.social a { color: inherit; text-decoration: none; opacity: 0.7; border-bottom: 1px solid transparent; padding: 6px 0; transition: opacity .2s, border-color .2s; }
+.social a:hover, .social a:focus-visible { opacity: 1; border-color: currentColor; }
 .status { right: var(--gutter); display: flex; align-items: center; gap: 8px; }
 .dot {
   width: 7px; height: 7px; border-radius: 50%;
@@ -470,3 +481,4 @@
   opacity: 0.75;
   text-align: center;
 }
+@media (pointer: coarse) { .social { gap: 6px; } .social a { padding: 14px 6px; } }

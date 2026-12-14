@@ -322,6 +322,14 @@
 
   render[room]?.();
 
+  // Footer on every inner page: the social links between name and year.
+  const foot = document.querySelector(".room-foot");
+  if (foot && S.links?.length) {
+    foot.children[0]?.after(
+      el("nav", { class: "foot-links", "aria-label": "Elsewhere" },
+        S.links.map((l) => el("a", { ...ext(l.href), title: l.handle ? `${l.label} · ${l.handle}` : l.label }, l.label === "X / Twitter" ? "X" : l.label))));
+  }
+
   // Esc closes the box and goes back to the stack.
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !e.target.closest("input, textarea")) location.href = "index.html";

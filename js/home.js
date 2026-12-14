@@ -27,6 +27,18 @@
     if (e.key.toLowerCase() === "t" && !e.metaKey && !e.ctrlKey && !e.altKey && home.dataset.view !== "keyboard") tidy();
   });
 
+  // Social links (LinkedIn, X, GitHub, Codeforces) from js/data.js.
+  const social = home.querySelector(".social");
+  for (const l of window.SITE?.links || []) {
+    const a = document.createElement("a");
+    a.href = l.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = l.label === "X / Twitter" ? "X" : l.label;
+    a.title = l.handle ? `${l.label} · ${l.handle}` : l.label;
+    social?.append(a);
+  }
+
   // Toasts, from here or from views.js.
   let timer;
   function say(text) {
