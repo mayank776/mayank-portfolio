@@ -21,6 +21,114 @@
   }
   const ext = (href) => (/^https?:/.test(href) ? { href, target: "_blank", rel: "noopener" } : { href });
 
+  /* ---------- Codeforces: a live card read from the public API ----------
+     Codeforces allows one API call per ~2 s, so calls are spaced out and the
+     result is cached for 15 minutes. Nothing here is hard-coded: the card
+     grows on its own as problems get solved. */
+  const CF_RANKS = {
+    newbie: "#808080", pupil: "#008000", specialist: "#03a89e", expert: "#0000ff",
+    "candidate master": "#a0a", master: "#ff8c00", "international master": "#ff8c00",
+    grandmaster: "#f00", "international grandmaster": "#f00", "legendary grandmaster": "#f00",
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  async function cfFetch(handle) {
+    const key = "cf:" + handle;
+    try {
+      const hit = JSON.parse(localStorage.getItem(key) || "null");
+      if (hit && Date.now() - hit.at < 15 * 60 * 1000) return hit.data;
+    } catch {}
+    const call = async (method, q) => {
+      const r = await fetch(`https://codeforces.com/api/${method}?${q}`);
+      const j = await r.json();
+      if (j.status !== "OK") throw new Error(j.comment || "Codeforces error");
+      return j.result;
+    };
+    const h = encodeURIComponent(handle);
+    const info = (await call("user.info", "handles=" + h))[0];
+    await sleep(2100);
+    const subs = await call("user.status", `handle=${h}&from=1&count=2000`);
+    await sleep(2100);
+    const contests = await call("user.rating", "handle=" + h);
+    const data = { info, subs, contests };
+    try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch {}
+    return data;
+  }
+
+  function codeforcesCard(cf) {
+    const url = "https://codeforces.com/profile/" + encodeURIComponent(cf.handle);
+    const stat = (k) => el("div", { class: "cf-stat" }, el("b", { "data-k": k }, "—"), el("span", {}, k));
+    const WEEKS = 26;
+    const grid = el("div", { class: "cf-grid", "aria-hidden": "true" },
+      Array.from({ length: WEEKS * 7 }, () => el("i")));
+    const note = el("p", { class: "cf-note" }, "Loading live stats from Codeforces…");
+    const latest = el("p", { class: "cf-latest" });
+
+    const card = el("section", { class: "cf", "aria-label": "Competitive programming on Codeforces" },
+      el("div", { class: "cf-head" },
+        el("p", { class: "cf-kicker" }, el("span", { class: "cf-dot" }), "now training"),
+        el("h2", {}, "Competitive programming"),
+        el("p", { class: "cf-hook" }, `Something new: solving Codeforces problems in ${cf.language || "Rust"}, from day one, in public.`)),
+      el("div", { class: "cf-stats" }, stat("Rating"), stat("Rank"), stat("Solved"), stat("Contests")),
+      el("div", { class: "cf-activity" },
+        el("div", { class: "cf-act-meta" }, el("span", {}, `last ${WEEKS} weeks`), el("span", { class: "cf-streak" })),
+        grid),
+      latest,
+      el("div", { class: "cf-foot" },
+        note,
+        el("a", { class: "watch", ...ext(url) }, `Follow ${cf.handle} ↗`)));
+
+    const set = (k, v, color) => {
+      const b = card.querySelector(`[data-k="${k}"]`);
+      b.textContent = v;
+      if (color) b.style.color = color;
+    };
+
+    cfFetch(cf.handle).then(({ info, subs, contests }) => {
+      const ok = subs.filter((s) => s.verdict === "OK");
+      const solved = new Map();
+      for (const s of ok) {
+        const id = `${s.problem.contestId ?? s.problem.problemsetName}-${s.problem.index}`;
+        if (!solved.has(id)) solved.set(id, s); // newest first, so the first hit is the latest solve
+      }
+      const color = CF_RANKS[info.rank] || null;
+      set("Rating", info.rating ?? "Unrated", color);
+      set("Rank", info.rank ? info.rank.replace(/\b\w/g, (c) => c.toUpperCase()) : "—", color);
+      set("Solved", solved.size);
+      set("Contests", contests.length);
+
+      // activity grid: one cell per day, darker = more accepted solutions
+      const day = (t) => Math.floor(t / 86400);
+      const today = day(Date.now() / 1000);
+      const perDay = new Map();
+      for (const s of ok) perDay.set(day(s.creationTimeSeconds), (perDay.get(day(s.creationTimeSeconds)) || 0) + 1);
+      const cells = grid.children;
+      for (let i = 0; i < cells.length; i++) {
+        const d = today - (cells.length - 1 - i);
+        const n = perDay.get(d) || 0;
+        cells[i].dataset.l = n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : 3;
+        if (d === today) cells[i].classList.add("today");
+      }
+      let streak = 0;
+      for (let d = perDay.has(today) ? today : today - 1; perDay.has(d); d--) streak++;
+      card.querySelector(".cf-streak").textContent = streak ? `${streak}-day streak` : "";
+
+      const last = [...solved.values()][0];
+      if (last) {
+        const p = last.problem;
+        const href = p.contestId ? `https://codeforces.com/problemset/problem/${p.contestId}/${p.index}` : url;
+        latest.replaceChildren("latest solve: ", el("a", ext(href), `${p.contestId ?? ""}${p.index} · ${p.name}`), p.rating ? ` · ${p.rating}` : "");
+      }
+      note.textContent = solved.size
+        ? `Live from Codeforces · ${ok.length} accepted submissions`
+        : "Day one. The first accepted solution lands here automatically.";
+    }).catch(() => {
+      note.textContent = "Couldn't reach Codeforces right now. The profile link still works.";
+    });
+
+    return card;
+  }
+
   const render = {
     projects() {
       root.append(
@@ -63,11 +171,19 @@
             el("p", { class: "org" }, `${S.education.school} · ${S.education.period}`))
         );
       }
+      if (S.certifications?.length) {
+        root.append(
+          el("section", { class: "edu certs" },
+            el("h2", {}, "Certifications"),
+            el("ul", {}, S.certifications.map((c) => el("li", {}, c))))
+        );
+      }
     },
 
     // The Lab: one tab per idea; inside, step through short cards.
     // Keys: ← → move between steps, 1–9 jump to an idea. The idea is kept in the URL (#id).
     lab() {
+      if (S.codeforces) root.append(codeforcesCard(S.codeforces));
       const topics = S.lab || [];
       if (!topics.length) return;
       const pad = (n) => String(n).padStart(2, "0");

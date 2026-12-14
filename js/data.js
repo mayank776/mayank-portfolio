@@ -3,15 +3,19 @@
    ------------------------------------------------------------------ */
 window.SITE = {
   name: "Mayank Attri",
-  role: "Software Engineer · Full-Stack AI-Accelerated Development",
-  tagline: "I build production full-stack systems and AI-powered automation.",
+  role: "Full-Stack AI Engineer",
+  tagline: "5 years building secure, end-to-end products, AI tools and integrations in TypeScript, Node.js and Python.",
   email: "attrimayank16@gmail.com",
   phone: "+91 87505 96624",
   links: [
     { label: "GitHub", href: "https://github.com/mayank776", handle: "mayank776" },
     { label: "LinkedIn", href: "https://linkedin.com/in/mayank-attri-99757a137", handle: "mayank-attri" },
     { label: "X / Twitter", href: "https://x.com/AI_with_Attri", handle: "@AI_with_Attri" },
+    { label: "Codeforces", href: "https://codeforces.com/profile/Mr_rust_776", handle: "Mr_rust_776" },
   ],
+
+  // Competitive programming: the Lab shows a live card read from Codeforces' public API.
+  codeforces: { handle: "Mr_rust_776", language: "Rust" },
 
   projects: [
     {
@@ -53,20 +57,48 @@ window.SITE = {
         { label: "Code", href: "https://github.com/mayank776/road-to-doomsday" },
       ],
     },
+    {
+      name: "Ambient Email Agent",
+      year: "2026",
+      status: "AI project",
+      blurb:
+        "An always-on agent that reads, sorts and drafts replies for 100+ emails a day, escalating only what needs a human. Cut manual email effort by about 80%.",
+      tags: ["LangGraph", "Gmail API", "Python", "Agents"],
+      links: [],
+    },
+    {
+      name: "DocChat",
+      year: "2026",
+      status: "AI project",
+      blurb:
+        "Multi-agent RAG over your documents: hybrid keyword and vector search, with self-correcting agents that check their own answers against the sources to cut hallucinations.",
+      tags: ["Google ADK", "ChromaDB", "RAG", "Multi-agent"],
+      links: [],
+    },
   ],
 
   experience: [
     {
       role: "AI Product Developer",
-      org: "Vonazon",
+      org: "Softlab Solutions",
       period: "Dec 2025 — now",
-      note: "Client-facing AI consulting — project specifics withheld per NDA.",
+      note: "AI products at a HubSpot Elite partner.",
       points: [
-        "AI-accelerated development: daily use of Claude Code and LLM APIs to architect, generate, debug and ship production code within Agile/Scrum sprints.",
-        "MCP server authoring: built custom Model Context Protocol servers wrapping authenticated third-party APIs, so AI agents can use enterprise services as structured tools.",
-        "Agentic workflows: designed multi-step agent pipelines combining LLM reasoning with external tools, APIs and data sources; orchestrated business processes with n8n.",
-        "Full-stack delivery across React frontends, Node.js backends, REST API layers and cloud infrastructure.",
-        "Integration engineering: bidirectional API integrations with OAuth 2.0, webhook listeners, retry/backoff logic and data-sync strategies for CRM platforms.",
+        "Lead the AI-first initiative; built HubAudit AI, an LLM-powered HubSpot audit tool with Azure OpenAI insights.",
+        "Built ERP sync (Infor, INxSQL) and Salesforce migrations into HubSpot.",
+        "Built MCP servers that let AI agents use enterprise APIs as tools.",
+        "Built agentic workflows that combine LLM reasoning with live CRM data.",
+        "Shipped a multi-property event booking platform on HubSpot serverless.",
+      ],
+    },
+    {
+      role: "Freelance Web Developer · Co-founder",
+      org: "DevLabs",
+      period: "Feb 2025 — now",
+      points: [
+        "Co-founded a studio shipping business websites and AI-powered solutions for small businesses.",
+        "Launched Shubh Patrika, a paid invitation product with RSVP and QR codes.",
+        "Built a bilingual travel site with WhatsApp booking across 36 destinations.",
       ],
     },
     {
@@ -74,11 +106,11 @@ window.SITE = {
       org: "Eupheus Learning",
       period: "May 2022 — Feb 2025",
       points: [
-        "Payment infrastructure: multi-gateway integrations (RazorPay, Paytm, BillDesk, SmartPay) processing ₹5 Cr+ monthly at a 99.98% success rate across 100,000+ monthly transactions.",
-        "High-volume pipeline: a Redis-backed receipt system generating 30,000+ unique documents daily, improving fee-collection efficiency by 20%.",
-        "Designed and maintained 200+ REST APIs for 1,000+ schools serving 3–5 lakh students; cut report-generation lag by 63%.",
-        "Full-stack ownership of the Transport, Expense Ledger, Inventory Management and School Shop modules — from DB schema to Angular UI.",
-        "Managed AWS/GCP deployments, built SMTP event-driven notifications, and led an intern team on integrations, contributing to a 50% pricing-tier increase.",
+        "Integrated 4 payment gateways (RazorPay, Paytm, BillDesk, SmartPay) processing ₹5 Cr+ a month (~$550K) at a 99.98% success rate.",
+        "Built a Redis pipeline generating 30,000+ receipts a day, lifting fee collection by 20%.",
+        "Ran 100+ REST APIs for 1,000+ schools; cut report-generation lag by 63%.",
+        "Owned 3 product modules end to end, from database schema to Node.js backend to Angular UI.",
+        "Led an intern team on the integrations behind a 50% pricing-tier increase.",
       ],
     },
     {
@@ -167,14 +199,19 @@ window.SITE = {
   ],
   education: { degree: "B.Tech — Metallurgical & Materials Engineering", school: "NIT Rourkela", period: "2017 — 2021" },
 
+  certifications: [
+    "Agentic AI (LangChain, LangGraph) — IBM",
+    "Advanced RAG — IBM",
+    "Multimodal GenAI Apps — IBM",
+  ],
+
   toolkit: [
-    { group: "Languages", items: ["TypeScript", "JavaScript", "Python"] },
-    { group: "Frontend", items: ["React 19", "Next.js 15", "Angular", "Tailwind"] },
-    { group: "Backend", items: ["Node.js", "FastAPI", "Express", "REST APIs"] },
-    { group: "Databases", items: ["MongoDB", "Redis"] },
-    { group: "Cloud & DevOps", items: ["AWS", "Docker", "CI/CD", "nginx", "Git"] },
-    { group: "AI & agents", items: ["MCP servers", "LangGraph", "RAG", "ADK"] },
+    { group: "Languages", items: ["TypeScript", "Rust", "Python"] },
+    { group: "AI & LLM", items: ["Google ADK", "MCP", "LangChain", "LangGraph", "RAG", "Neural nets / Transformers"] },
+    { group: "Full-stack", items: ["React", "Next.js", "Node.js", "Express", "FastAPI", "Angular"] },
+    { group: "Cloud & databases", items: ["AWS / GCP", "Docker", "Kubernetes", "SQL", "MongoDB", "Redis", "Vector DBs"] },
+    { group: "Platforms", items: ["HubSpot", "Salesforce", "n8n", "Hugging Face"] },
+    { group: "Security & integrations", items: ["OAuth 2.0", "JWT", "RBAC", "Webhooks", "OpenAPI"] },
     { group: "AI dev tools", items: ["Claude Code", "Cursor", "OpenClaw"] },
-    { group: "Integrations", items: ["OAuth 2.0", "OpenAPI", "Webhooks", "n8n"] },
   ],
 };

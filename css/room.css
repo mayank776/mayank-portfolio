@@ -270,3 +270,54 @@
 .details span { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
 .details a { font: 500 18px/1.2 var(--label); letter-spacing: 0.06em; color: inherit; text-decoration: none; overflow-wrap: anywhere; text-align: right; }
 .details a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- work: certifications ---------- */
+.certs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.certs li { font: 600 22px/1.15 var(--label); text-transform: uppercase; }
+.certs li::before { content: "✓ "; color: var(--accent); }
+
+/* ---------- lab: live Codeforces card (an index card pinned above the ideas) ---------- */
+.cf {
+  --cf: #1f3b5c;
+  position: relative; margin-bottom: 44px; padding: clamp(22px, 4vw, 40px);
+  background: var(--cream); color: #2b1a0e; border-top: 8px solid var(--cf);
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.15); rotate: -0.4deg;
+  display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start;
+}
+.cf::before { content: ""; position: absolute; top: -12px; left: 36px; width: 96px; height: 20px; rotate: -3deg; background: var(--tape); }
+.cf-head, .cf-latest, .cf-foot { grid-column: 1; }
+.cf-stats, .cf-activity { grid-column: 2; }
+.cf-stats { grid-row: 1; }
+.cf-activity { grid-row: 2 / span 2; }
+.cf-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cf); }
+.cf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgb(111 143 78 / .6); animation: cf-pulse 2s infinite; }
+@keyframes cf-pulse { 70% { box-shadow: 0 0 0 8px rgb(111 143 78 / 0); } 100% { box-shadow: 0 0 0 0 rgb(111 143 78 / 0); } }
+.cf h2 { margin: 0; font: 600 clamp(40px, 6vw, 72px)/.9 var(--label); text-transform: uppercase; color: var(--cf); }
+.cf-hook { margin: 12px 0 0; max-width: 40ch; font: 300 clamp(17px, 1.8vw, 20px)/1.5 var(--serif); }
+.cf-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid rgb(43 26 14 / .12); background: #fbf5e9; }
+.cf-stat { padding: 14px 12px; display: grid; gap: 6px; }
+.cf-stat + .cf-stat { border-left: 1.5px solid rgb(43 26 14 / .12); }
+.cf-stat b { font: 600 clamp(24px, 3vw, 34px)/1 var(--label); text-transform: uppercase; overflow-wrap: anywhere; }
+.cf-stat span { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.cf-act-meta { display: flex; justify-content: space-between; margin-bottom: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.cf-streak { color: var(--ok); opacity: 1; }
+.cf-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); gap: 3px; max-width: 440px; }
+.cf-grid i { aspect-ratio: 1; background: rgb(43 26 14 / .08); border-radius: 2px; }
+.cf-grid i[data-l="1"] { background: color-mix(in srgb, var(--cf) 35%, transparent); }
+.cf-grid i[data-l="2"] { background: color-mix(in srgb, var(--cf) 65%, transparent); }
+.cf-grid i[data-l="3"] { background: var(--cf); }
+.cf-grid i.today { outline: 1.5px solid var(--ok); outline-offset: 1px; }
+.cf-latest { margin: 0; font: 400 13px/1.5 var(--mono); }
+.cf-latest:empty { display: none; }
+.cf-latest a { color: var(--cf); text-underline-offset: 3px; }
+.cf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.cf-note { margin: 0; flex: 1 1 220px; font: 400 12px/1.5 var(--mono); opacity: .75; }
+.cf .watch { color: var(--cf); }
+@media (max-width: 760px) {
+  .cf { grid-template-columns: minmax(0, 1fr); rotate: 0deg; }
+  .cf-head, .cf-stats, .cf-activity, .cf-latest, .cf-foot { grid-column: 1; grid-row: auto; }
+  .cf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cf-stat:nth-child(3) { border-left: 0; }
+  .cf-stat:nth-child(n + 3) { border-top: 1.5px solid rgb(43 26 14 / .12); }
+}
+@media (prefers-reduced-motion: reduce) { .cf-dot { animation: none; } }
