@@ -321,7 +321,7 @@
   -webkit-tap-highlight-color: transparent;
   transform: translate3d(
     calc(var(--x) * var(--spread, 1) * var(--u)),
-    calc((var(--y) - var(--pull) * 10) * var(--u) + var(--drop)),
+    calc((var(--y) - var(--pull) * 10) * var(--u)),
     calc((var(--z) * var(--spread, 1) + var(--pull) * 40) * var(--u))
   );
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);

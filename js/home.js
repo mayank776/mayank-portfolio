@@ -44,6 +44,17 @@
     "$ open lab  →  403: sealed until the next release.",
   ];
   let n = 0;
+  // Start the stack's drop-in only once the page has settled: web fonts in
+  // (so labels don't reflow mid-fall) and the view builders done. Two frames
+  // let the browser paint the paused first frame before the fall begins.
+  // Capped so a slow font never holds the intro back for long.
+  const start = () => home.classList.add("ready");
+  const go = () => {
+    requestAnimationFrame(() => requestAnimationFrame(start));
+    setTimeout(start, 250); // never wait on frames that a throttled tab may not deliver
+  };
+  Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]).then(go, go);
+
   home.addEventListener("click", (e) => {
     const lab = e.target.closest("[data-sealed]");
     if (!lab) return;

@@ -2,7 +2,6 @@
    section. Everything is sized from one world unit, --u, so the stack
    fits whatever screen it lands on. */
 
-@property --drop { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .home {
   position: relative;
@@ -97,7 +96,6 @@
   height: calc(260 * var(--u));
   transform: rotateX(90deg) translateZ(calc(0.5 * var(--u)));
   background: radial-gradient(closest-side, var(--shadow), transparent);
-  filter: blur(calc(6 * var(--u)));
   pointer-events: none;
 }
 
@@ -145,17 +143,24 @@
     translateZ(calc(var(--hdepth) / 2))
     rotateY(calc(-1 * var(--hturn)))
     translate3d(calc(-1 * var(--hx) * var(--u)), calc(-1 * var(--hy)), calc(-1 * var(--hz) * var(--u)))
-    translate3d(calc(var(--x) * var(--u)), calc(var(--drop) - var(--y) * var(--u) - var(--h) / 2 + var(--press) * var(--u)), calc(var(--z) * var(--u)))
+    translate3d(calc(var(--x) * var(--u)), calc(-1 * var(--y) * var(--u) - var(--h) / 2 + var(--press) * var(--u)), calc(var(--z) * var(--u)))
     rotateY(var(--turn))
     translate3d(0, calc(var(--pull) * -3 * var(--u)), calc(var(--pull) * var(--pull-dist) * var(--u)));
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   animation: arrive 0.85s cubic-bezier(0.3, 1.35, 0.55, 1) both;
   animation-delay: calc(150ms + var(--i) * 120ms);
 }
+/* The drop-in animates the standalone `translate` property, not a custom
+   property inside `transform`: the browser can run it on the GPU compositor,
+   so it stays smooth while the page is still busy loading. `translate` is
+   applied in the parent's space, so it is a straight fall in the world. */
 @keyframes arrive {
-  from { --drop: calc(-640 * var(--u)); }
-  to   { --drop: 0px; }
+  from { translate: 0 calc(-640 * var(--u)) 0; }
+  to   { translate: 0 0 0; }
 }
+/* Hold every drop until fonts and the view builders have settled
+   (js/home.js adds .ready), so nothing competes with the fall. */
+.home:not(.ready) :is(.box, .win) { animation-play-state: paused; }
 @media (hover: hover) {
   .box:hover { --pull: 1; }
 }
